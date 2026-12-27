@@ -1,0 +1,1514 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Lucknow Christian College School</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="public/logo.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="public/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* ”€”€ Design Tokens ”€”€ */
+:root{
+  --bg:#f7f9fc;--card:#fff;--fg:#172B4D;--mute:#56627a;
+  --brand:#082653;--brand2:#123B70;--sun:#FFB900;--line:#E5E7EB;
+  --hdr-h:70px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  background-image:url('public/logo.jpg');
+  background-repeat:no-repeat;
+  background-size:600px 600px;
+  background-position:center center;
+  background-attachment:fixed;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.91);
+  pointer-events:none;
+  z-index:0;
+}
+body>*{position:relative;z-index:1;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2;text-wrap:balance}h2{margin-top:40px}
+.wrap{max-width:1140px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+
+/* ••••••••••••••••••••••••••••••••••••••
+   TOP CONTACT BAR
+•••••••••••••••••••••••••••••••••••••• */
+.top{background:var(--brand);color:#fff;font-size:13px;padding-block:9px;border-bottom:1px solid rgba(255,255,255,.1)}
+.top-inner{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.top-left{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top-item{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.92);text-decoration:none}
+.top-item svg{flex-shrink:0;opacity:.85}
+.top-item a{color:#fff;text-decoration:none;font-weight:600}
+.top-divider{color:rgba(255,255,255,.3);font-size:16px}
+.top-social{display:flex;align-items:center;gap:8px}
+.top-soc{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:opacity .15s}
+.top-soc:hover{opacity:.85}
+.top-soc.fb{background:#1877f2}
+.top-soc.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.top-soc.yt{background:#ff0000}
+
+/* ••••••••••••••••••••••••••••••••••••••
+   MAIN HEADER (branding + nav)
+•••••••••••••••••••••••••••••••••••••• */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(8,38,83,.08)}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--hdr-h);padding-block:10px}
+
+/* Logo / branding */
+.hdr-brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.hdr-brand img{width:56px;height:56px;border-radius:8px;object-fit:contain;flex-shrink:0}
+.hdr-brand-text{display:flex;flex-direction:column;line-height:1.25}
+.hdr-brand-name{font:700 18px/1.2 'Space Grotesk',sans-serif;color:var(--brand);letter-spacing:-.2px}
+.hdr-brand-tag{font:500 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
+
+/* Nav */
+.hdr-nav{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+.hdr-nav a,.hdr-nav summary{
+  color:var(--fg);text-decoration:none;cursor:pointer;
+  font:600 13.5px Inter,sans-serif;
+  padding:7px 11px;border-radius:6px;
+  white-space:nowrap;transition:background .15s,color .15s;
+  list-style:none;border:0;background:none;
+}
+.hdr-nav a:hover,.hdr-nav summary:hover{background:rgba(8,38,83,.06);color:var(--brand)}
+.hdr-nav a.cur{background:var(--sun);color:#17233b;border-radius:6px}
+.hdr-nav a.cur:hover{background:#e6a700}
+
+/* Dropdowns */
+.hdr-nav details{position:relative}
+.hdr-nav details summary::after{content:"▾";font-size:10px;margin-left:4px;opacity:.7}
+.hdr-nav details::-webkit-details-marker{display:none}
+.hdr-nav summary::-webkit-details-marker{display:none}
+.hdr-nav details[open] summary{background:rgba(8,38,83,.06);color:var(--brand)}
+.hdr-dropdown{
+  position:absolute;top:calc(100% + 6px);left:0;
+  background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:8px;min-width:170px;
+  display:grid;gap:2px;
+  box-shadow:0 8px 24px rgba(8,38,83,.12);
+  z-index:200;
+}
+.hdr-dropdown a{
+  display:block;padding:8px 12px;border-radius:6px;
+  font:500 13px Inter,sans-serif;color:var(--fg);
+  text-decoration:none;white-space:nowrap;
+  transition:background .12s,color .12s;
+}
+.hdr-dropdown a:hover{background:rgba(8,38,83,.06);color:var(--brand)}
+.hdr-nav details:last-of-type .hdr-dropdown{left:auto;right:0}
+
+/* Social icons in nav */
+.hdr-social{display:flex;align-items:center;gap:8px;margin-left:12px;flex-shrink:0}
+.hdr-social a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:opacity .15s;flex-shrink:0}
+.hdr-social a:hover{opacity:.85}
+
+/* Hamburger */
+.hdr-mb{display:none;background:none;border:1.5px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 11px;font:600 14px Inter,sans-serif;cursor:pointer;align-items:center;gap:6px}
+
+/* ••••••••••••••••••••••••••••••••••••••
+   OLD CLASSES (kept for rest of site)
+•••••••••••••••••••••••••••••••••••••• */
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:12px}
+.logo{display:flex;gap:10px;align-items:center;font:700 20px 'Space Grotesk',sans-serif}
+details{position:relative}
+details:nth-of-type(3) div{right:0}
+/* ”€”€ Hero Slider ”€”€ */
+.hero{position:relative;overflow:hidden;height:520px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;display:flex;align-items:center}
+.slide.on{opacity:1;position:relative;height:520px}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,25,60,0.72) 0%,rgba(10,25,60,0.45) 60%,rgba(10,25,60,0.1) 100%)}
+.slide-content{position:relative;z-index:2;padding:0 max(16px,env(safe-area-inset-left,0px));max-width:1120px;margin:auto;width:100%}
+.slide-content h1{font-size:clamp(28px,5vw,54px);color:#fff;margin:0 0 16px;max-width:18ch;text-shadow:0 2px 8px rgba(0,0,0,.3);line-height:1.15}
+.slide-content h1 span{color:var(--sun)}
+.slide-content p{font-size:17px;color:rgba(255,255,255,0.92);max-width:46ch;margin-bottom:28px;line-height:1.65;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.dots{position:absolute;bottom:22px;width:100%;display:flex;justify-content:center;gap:8px;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:transparent;padding:0;cursor:pointer;transition:background .3s,transform .3s}
+.dots button.on{background:#fff;transform:scale(1.3)}
+.btn{display:inline-block;background:var(--sun);color:#17233b;border:0;padding:12px 28px;font:600 15px Inter,sans-serif;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,182,46,.4)}
+.band{background:var(--brand);color:#fff}.band h1{margin:0;padding-block:28px}.body{padding-block:28px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sun);padding:4px 18px}.card p{color:var(--mute)}
+.tile{height:150px;display:flex;align-items:flex-end;padding:12px;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:10px;text-align:left}
+form{display:grid;gap:8px;max-width:420px}input,select,textarea{padding:10px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px;width:100%}
+/* ”€”€ Footer ”€”€ */
+footer{background:#eef1f7;color:#17233b;padding-block:40px}
+.footer-inner{display:grid;grid-template-columns:1.6fr 1fr 1.4fr 1fr;gap:40px;align-items:start}
+.footer-logo-box{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.footer-logo-img{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.footer-desc{font-size:13px;line-height:1.7;color:#56627a;margin-top:4px}
+.footer-col h4{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;color:#17233b}
+.footer-col a{color:#56627a;display:block;margin-bottom:8px;font-size:14px;text-decoration:none;transition:color .15s}
+.footer-col a:hover{color:#173a7a}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:14px;color:#56627a}
+.footer-contact-item svg{flex-shrink:0;margin-top:3px}
+.social-row{display:flex;gap:10px;margin-top:4px}
+.soc-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:opacity .15s;flex-shrink:0}
+.soc-btn:hover{opacity:.85}
+.fb{background:#1877f2}.li{background:#0a66c2}.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.yt{background:#ff0000}
+.contact-now-btn{margin-top:16px;background:#e8940a;color:#fff;border:none;padding:14px 0;font:700 15px 'Space Grotesk',sans-serif;border-radius:999px;cursor:pointer;display:block;width:100%;text-align:center;text-decoration:none;transition:background .15s}
+.contact-now-btn:hover{background:#cc7a00}
+.footer-bottom{background:#e8940a;color:#fff;padding:12px 16px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+
+
+
+
+
+:root{--soft:#eaf0fb;--shadow:0 8px 24px rgba(20,45,95,.09)}
+header{position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(8,38,83,.08)}
+.wrap{max-width:1140px}.logo small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+/* old nav styles scoped away "” hdr-nav handles navigation */
+details div{border-radius:10px;box-shadow:var(--shadow);top:100%}
+/* #mb legacy "” handled by .hdr-mb */
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-top:-18px;position:relative;padding:20px;text-align:center}
+.stats b{display:block;font:700 30px 'Space Grotesk',sans-serif}.stats span{color:var(--mute);font-size:13px}
+.body h2{font-size:28px;margin:52px 0 18px}.body h2::after{content:–;display:block;width:48px;height:4px;background:var(--sun);border-radius:4px;margin-top:8px}
+.card{border-radius:14px;border-top-width:1px;box-shadow:var(--shadow);padding:8px 22px;transition:transform .2s}.card:hover{transform:translateY(-4px)}
+.tile{height:180px;border-radius:14px}table{border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}th{background:var(--brand);color:#fff}tr:nth-child(even) td{background:var(--soft)}
+.band{background:linear-gradient(120deg,#122f66,#2a63b8)}.band h1{padding-block:44px;font-size:38px}
+form{max-width:480px;background:var(--card);padding:22px;border-radius:14px;box-shadow:var(--shadow)}
+.news-date{font-size:12px;font-weight:600;color:var(--sun);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.highlight{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px 16px 24px;margin:16px 0;position:relative;box-shadow:0 2px 8px rgba(20,36,74,.06)}.highlight::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);border-radius:10px 0 0 10px}
+.blockquote{font-size:18px;font-style:italic;color:var(--brand);border-left:4px solid var(--sun);padding:12px 20px;margin:20px 0;background:var(--soft);border-radius:0 8px 8px 0}
+:root{--bg:#fff;--card:#fff;--fg:#17233b;--mute:#56627a;--line:#e3e9f3;--soft:#f1f5fd;--shadow:0 8px 24px rgba(20,45,95,.08);color-scheme:light}
+
+
+
+
+
+
+
+
+
+
+.band{background:linear-gradient(120deg,#122f66,#2a63b8);color:#fff}
+.tile.t0{background:linear-gradient(120deg,#e3edff,#f7faff);color:#17233b}.tile.t1{background:linear-gradient(120deg,#fde8f0,#fff8fa);color:#17233b}.tile.t2{background:linear-gradient(120deg,#ddf4ec,#f6fdfa);color:#17233b}.tile.t3{background:linear-gradient(120deg,#fdefd8,#fffaf1);color:#17233b}
+.hero{color:#17233b}.dots button{border-color:rgba(255,255,255,.8)}.dots button.on{background:#fff}
+th{background:var(--soft);color:#173a7a}tr:nth-child(even) td{background:#fafcff}
+footer{background:var(--soft);color:#17233b;border-top:3px solid var(--sun)}footer a{color:#173a7a}
+ul li{margin-bottom:6px;color:var(--mute)}ol li{margin-bottom:8px;color:var(--mute)}
+.disc-link{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
+.disc-link:hover{text-decoration:underline;color:var(--sun)}
+.scroll table td a{color:#082653;font-weight:600;text-decoration:none}
+.scroll table td a:hover{text-decoration:underline;color:var(--sun)}
+
+/* ••• GALLERY ••• */
+.gal-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.gal-tab{padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.gal-tab:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.gal-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+
+
+
+.gal-item{border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#eef2f7;box-shadow:0 2px 8px rgba(20,36,74,.08);transition:transform .2s,box-shadow .2s}
+.gal-item:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(20,36,74,.15)}
+.gal-item img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .3s}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-caption{padding:8px 10px;font:500 12px Inter,sans-serif;color:var(--mute);background:#fff;border-top:1px solid var(--line)}
+.gal-item.hidden{display:none}
+.gal-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;flex-direction:column}
+.gal-lightbox.open{display:flex}
+.gal-lightbox img{max-width:90vw;max-height:80vh;border-radius:8px;object-fit:contain}
+.gal-lb-caption{color:rgba(255,255,255,.8);font-size:14px;margin-top:12px;text-align:center}
+.gal-lb-close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);color:#fff;font-size:22px;cursor:pointer;line-height:1;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1000;transition:background .15s}
+.gal-lb-close:hover{background:rgba(255,255,255,.35)}
+.gal-lb-prev,.gal-lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:40px;width:50px;height:60px;cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.gal-lb-prev{left:16px}.gal-lb-next{right:16px}
+.gal-lb-prev:hover,.gal-lb-next:hover{background:rgba(255,255,255,.3)}
+
+/* •• UI + responsive fixes •• */
+html{-webkit-text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+.wrap{width:100%;padding-inline:20px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hdr-brand{min-width:0;flex-shrink:1}
+.hero{display:grid;height:auto}
+.hero .slide,.hero .slide.on{grid-area:1/1;position:relative;inset:auto;height:auto;min-height:clamp(360px,45vw,520px);padding-block:40px 60px;visibility:hidden}
+.hero .slide.on{visibility:visible}
+.slide-content{padding-inline:20px;max-width:1140px}
+.contact-now-btn{background:var(--sun);color:#17233b}
+.contact-now-btn:hover{background:#e6a700}
+.footer-bottom{background:var(--brand);padding-inline:max(20px,calc((100% - 1100px)/2))}
+
+
+
+
+
+
+
+
+
+
+.top{background:#14244A}
+/* Navy+Gold theme: mobile CTA hidden */
+@media(max-width:900px){.hdr-cta{display:none}}
+footer{background:#14244A;color:#D5DBEA;border-top:4px solid var(--sun)}
+footer .footer-desc,footer .footer-contact-item,footer .footer-col a:not(.contact-now-btn){color:#D5DBEA}
+footer .footer-col h4{color:#fff}
+footer .footer-col a:not(.contact-now-btn):hover{color:var(--sun)}
+footer .contact-now-btn{color:#14244A}
+footer .footer-contact-item svg,footer .footer-contact-item path{fill:var(--sun)}
+.footer-bottom{background:#0C1730}
+
+/* Naya header — always visible, never hides */
+.top{padding-block:5px}
+.top-soc{width:24px;height:24px}
+.top .wrap,header .wrap{max-width:1320px}
+header{border-bottom:3px solid var(--sun);position:sticky;top:0;z-index:999}
+.hdr-cta{
+  margin-left:auto;
+  background:var(--sun);color:#14244A;font-weight:700;
+  text-decoration:none;padding:10px 20px;
+  border-radius:999px;font-size:14px;white-space:nowrap;flex-shrink:0
+}
+
+/* Desktop 901px+: single-row layout — logo | nav (centered) | CTA (right) */
+@media(min-width:901px){
+  .hdr-inner{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;padding-block:10px;overflow:visible}
+  .hdr-brand{flex-shrink:0}
+  .hdr-cta{margin-left:auto;flex-shrink:0}
+  .hdr-nav{
+    flex:1 1 0;
+    display:flex!important;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:0;
+    padding-block:0;
+    position:static;
+    background:none;
+    box-shadow:none;
+    border:none;
+    max-height:none;
+    overflow:visible;
+  }
+  .hdr-nav>a,.hdr-nav>details>summary{
+    display:block;color:#14244A;background:transparent;border-radius:0;
+    padding:10px 9px;font-size:13.5px;font-weight:600;
+    border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .hdr-nav>a:hover,.hdr-nav>details>summary:hover,
+  .hdr-nav>details[open]>summary,.hdr-nav>a.cur{
+    border-bottom-color:var(--sun);background:transparent;color:#14244A;
+  }
+  .hdr-nav a:focus-visible,.hdr-nav summary:focus-visible{outline-offset:-3px}
+  .hdr-mb{display:none!important}
+}
+
+/* Medium screens 901–1150px: slightly smaller text so all links fit */
+@media(min-width:901px) and (max-width:1150px){
+  .hdr-nav>a,.hdr-nav>details>summary{padding:10px 6px;font-size:12px}
+  .hdr-brand-name{font-size:14px}
+  .hdr-cta{padding:9px 13px;font-size:12.5px}
+}
+
+
+/* •• Forms + Map •• */
+.fcard{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;padding:28px;border-top:4px solid var(--sun);border-radius:14px;box-shadow:var(--shadow);background:var(--card)}
+.fcard.one{grid-template-columns:1fr;max-width:none;gap:0;align-content:start}
+.fcard.one input,.fcard.one textarea{margin-bottom:14px}
+.fcard.one button{margin-top:4px}
+.fcard label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fcard input,.fcard select,.fcard textarea{width:100%;min-height:46px;border-radius:8px;background:#fff}
+.fcard .full{grid-column:1/-1}
+.fcard button{justify-self:start;min-width:200px}
+.fcard [role=status]{color:green;font-weight:600}
+/* .fld = individual form field wrapper — acts as full-span grid cell */
+.fld{display:flex;flex-direction:column;min-width:0}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:46px;border-radius:8px;background:#fff;padding:10px;font:inherit;border:1px solid var(--line);color:var(--fg)}
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.contact-split>div{display:flex;flex-direction:column;min-width:0}
+.contact-split .fcard{flex:1}
+.map{flex:1;display:flex;flex-direction:column;gap:10px}
+.map iframe{flex:1;width:100%;min-height:360px;border:0;border-radius:14px;box-shadow:var(--shadow)}
+.map a{color:var(--brand);font-weight:600}
+
+
+
+
+
+/* ============================================================
+   COMPLETE RESPONSIVE SYSTEM — single source of truth
+   Breakpoints: 900px (tablet/mobile), 600px (mobile), 400px (small)
+   ============================================================ */
+
+/* Global safe defaults */
+*{box-sizing:border-box}
+img,video,iframe,table{max-width:100%}
+#p-contact .wrap *{min-width:0;overflow-wrap:anywhere}
+
+/* ---- MOBILE NAV (≤900px) ---- */
+@media(max-width:900px){
+  /* Hamburger visible */
+  .hdr-mb{display:flex!important}
+  .hdr-cta{display:none!important}
+
+  /* Nav hidden by default, slides in as overlay */
+  .hdr-nav{
+    display:none;
+    position:absolute;
+    top:100%;left:0;right:0;
+    background:#fff;
+    border-top:2px solid var(--sun);
+    flex-direction:column;
+    align-items:stretch;
+    padding:12px 20px 20px;
+    gap:4px;
+    box-shadow:0 8px 32px rgba(8,38,83,.15);
+    z-index:998;
+    max-height:calc(100vh - 70px);
+    overflow-y:auto;
+  }
+  .hdr-nav.open{display:flex}
+  .hdr-nav>a,.hdr-nav summary{
+    padding:12px 14px;
+    font-size:15px;
+    border-radius:8px;
+    border-bottom:none;
+    color:#14244A!important;
+  }
+  .hdr-nav>a:hover,.hdr-nav summary:hover,
+  .hdr-nav>a.cur{background:rgba(8,38,83,.07)!important}
+  .hdr-dropdown{
+    position:static;
+    box-shadow:none;
+    border:none;
+    background:rgba(8,38,83,.04);
+    margin:4px 0 4px 14px;
+    border-radius:8px;
+  }
+  .hdr-nav details[open] summary{background:rgba(8,38,83,.07)}
+
+  /* Stats 2-col */
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats b{font-size:22px}
+
+  /* Principal layout: stack */
+  .principal-grid{
+    grid-template-columns:1fr!important;
+    gap:24px!important;
+  }
+  .principal-photo{
+    width:100%!important;
+    align-items:center!important;
+  }
+  .principal-photo img{
+    width:200px!important;
+    height:240px!important;
+    flex:none!important;
+  }
+
+  /* Page banner */
+  .band h1{font-size:26px;padding-block:28px}
+
+  /* Content grid: 1 col */
+  .grid{grid-template-columns:1fr}
+
+  /* Tables: horizontal scroll */
+  .scroll{-webkit-overflow-scrolling:touch;overflow-x:auto}
+
+  /* Forms */
+  form{max-width:100%}
+
+  /* Footer: 2 col */
+  .footer-inner{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .footer-bottom{flex-direction:column;text-align:center;gap:4px}
+
+  /* Hero slider */
+  .slide-content h1{font-size:clamp(22px,6vw,34px)}
+  .slide-content p{font-size:14px}
+
+  /* Body section */
+  .body{padding-block:20px 36px}
+  .body h2{font-size:22px;margin:32px 0 14px}
+  .blockquote{font-size:15px}
+
+  /* Gallery */
+  .gal-grid{grid-template-columns:repeat(3,1fr)}
+
+  /* Contact form + map: stack */
+  .contact-split{grid-template-columns:1fr;gap:24px}
+  .fcard{padding:20px}
+}
+
+/* ---- SMALL MOBILE (≤600px) ---- */
+@media(max-width:600px){
+  /* Top bar: compact */
+  .top-inner{justify-content:center;text-align:center;gap:8px}
+  .top-left{justify-content:center;gap:4px 12px;flex-wrap:wrap}
+  .top-divider{display:none}
+  .top-social{display:none}
+  /* Keep phone visible, hide long address */
+  .top-left .top-item:nth-child(2){display:none}
+
+  /* Header brand text */
+  .hdr-brand-name{font-size:14px;white-space:normal;line-height:1.3}
+  .hdr-brand-tag{display:none}
+  .hdr-brand img{width:40px;height:40px}
+
+  /* Hero: show paragraph on small mobile */
+  .slide-content p{display:block;font-size:13px}
+  .slide-content h1{font-size:clamp(20px,7vw,30px)}
+
+  /* Stats */
+  .stats{grid-template-columns:repeat(2,1fr);padding:12px 8px}
+  .stats b{font-size:20px}
+  .stats span{font-size:11px}
+
+  /* Cards */
+  .card{padding:8px 14px}
+
+  /* Tables */
+  td,th{padding:8px 10px;font-size:13px}
+
+  /* Band */
+  .band h1{font-size:22px;padding-block:22px}
+
+  /* Principal photo */
+  .principal-photo img{width:160px!important;height:200px!important}
+
+  /* Footer: 1 col */
+  .footer-inner{grid-template-columns:1fr!important;gap:18px!important}
+  .footer-col a{font-size:13px}
+
+  /* Gallery: 2 col */
+  .gal-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .gal-item img{height:160px}
+
+  /* Contact info cards */
+  [style*="grid-template-columns:repeat(auto-fit,minmax(200px"]{
+    grid-template-columns:1fr!important
+  }
+
+  /* Forms */
+  .fcard{grid-template-columns:1fr!important;padding:16px}
+  .fcard button{justify-self:stretch!important;width:100%}
+
+  /* Contact split map */
+  .map iframe{min-height:280px}
+}
+
+/* ---- VERY SMALL (≤400px) ---- */
+@media(max-width:400px){
+  .hdr-brand-name{font-size:13px}
+  .stats b{font-size:16px}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-item img{height:200px}
+  .band h1{font-size:18px}
+  td,th{padding:6px 8px;font-size:12px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ••• TOP CONTACT BAR ••• -->
+<div class="top">
+  <div class="wrap top-inner">
+    <div class="top-left">
+      <a class="top-item" href="tel:6306265782">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.58.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.61 22 2 13.39 2 3a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        <span><a href="tel:6306265782" style="color:#fff;text-decoration:none;font-weight:600">6306265782</a></span>
+      </a>
+      <span class="top-divider">|</span>
+      <span class="top-item">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="#fff" stroke-width="1.8"/></svg>
+        <span>Golaganj, Near Inayat Bagh, Jagat Narayan Road, Lucknow – 226018</span>
+      </span>
+    </div>
+    <div class="top-social">
+      <a href="https://www.facebook.com/people/Lalbagh-Isabella-Thoburn-School/pfbid02T6EdA2Hjz6TeLfYM57WysCQMg2RP3zvz6pVZybpczY3QxeVh66dign5EhaAgNUkXl/" target="_blank" rel="noopener" class="top-soc fb" aria-label="Facebook">
+        <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/lalbagh_isabellathoburn_school?igsh=YmV5ZDI1ZGZ2NW94" target="_blank" rel="noopener" class="top-soc ig" aria-label="Instagram">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="#fff" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="#fff" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@lalbaghisabellathoburnscho9843" target="_blank" rel="noopener" class="top-soc yt" aria-label="YouTube">
+        <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ff0000"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ••• MAIN HEADER ••• -->
+<header>
+  <div class="wrap hdr-inner">
+    <!-- Branding -->
+    <a href="#home" class="hdr-brand">
+      <img src="public/logo.jpg" alt="LCCS Logo">
+      <div class="hdr-brand-text">
+        <span class="hdr-brand-name">Lucknow Christian College School</span>
+        <span class="hdr-brand-tag">Inspiring Minds · Shaping Futures</span>
+      </div>
+    </a>
+
+    <!-- Hamburger (mobile only) -->
+    <button class="hdr-mb" id="mb" aria-expanded="false" aria-controls="hdr-nav">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu
+    </button>
+
+    <!-- Navigation -->
+    <nav class="hdr-nav" id="hdr-nav" role="navigation">
+      <a href="#home" class="cur">Home</a>
+      <details>
+        <summary>About</summary>
+        <div class="hdr-dropdown">
+          <a href="#about">About Us</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#activities">Co-Curricular</a>
+          <a href="#rules">General Rules</a>
+          <a href="#uniform">School Uniform</a>
+          <a href="#prayer">Prayer</a>
+        </div>
+      </details>
+      <details>
+        <summary>Message</summary>
+        <div class="hdr-dropdown">
+          <a href="#principal">Principal Message</a>
+        </div>
+      </details>
+      <a href="#glance">At A Glance</a>
+      <a href="#admission">Admission</a>
+      <a href="#promotion">Promotion</a>
+      <details>
+        <summary>Gallery</summary>
+        <div class="hdr-dropdown">
+          <a href="#photos">Photo Gallery</a>
+          <a href="#videos">Video Gallery</a>
+        </div>
+      </details>
+      <a href="#contact">Contact Us</a>
+      <a href="#disclosures">Disclosures</a>
+    </nav>
+
+    <!-- Apply Now — always last so it sits on the right -->
+    <a class="hdr-cta" href="#admission">Apply Now</a>
+
+
+  </div>
+</header>
+
+<main>
+
+<!-- ••• HOME ••• -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="slide on" style="background-image:url('public/slide1.jpg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>Inspiring Minds,<br><span>Shaping Futures</span></h1>
+        <p>Empowering young minds through excellence in education, innovation, and strong values "” preparing them to succeed in a rapidly changing world.</p>
+        <a class="btn" href="#contact">Contact Us →</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('public/slide2.jpg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>Admissions Open 2026–27</h1>
+        <p>Enrol your child from Nursery to Class VIII. Limited seats available "” register today.</p>
+        <a class="btn" href="#admission">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('public/slide3.jpg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>163+ Years of Excellence</h1>
+        <p>Rooted in a legacy of faith, truth, service and academic excellence in the heart of Lucknow.</p>
+        <a class="btn" href="#about">Our Story →</a>
+      </div>
+    </div>
+    <div class="dots"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div><b>163+</b><span>Years of Legacy</span></div>
+      <div><b>Nursery–VIII</b><span>Classes Offered</span></div>
+      <div><b>CBSE</b><span>Affiliated</span></div>
+      <div><b>Lucknow</b><span>Uttar Pradesh</span></div>
+    </div>
+  </div>
+
+  <div class="wrap body">
+    <h2>Welcome to LCCS</h2>
+    <p>Welcome to LCCS, where excellence begins with inspiration and every child is empowered to learn, grow, and succeed. Through quality education, innovation, and strong values, we nurture confident learners, compassionate individuals, and future-ready leaders in a safe and inspiring environment.</p>
+
+    <h2>Our Classes</h2>
+    <p>At LCCS, every classroom is designed to inspire curiosity, creativity, and confidence. Through personalized attention, innovative teaching methods, and a supportive learning environment, we empower every student to achieve academic excellence and lifelong success.</p>
+    <div class="grid">
+      <div class="card"><h3>Pre-Primary</h3><p>Nursery to UKG. Play-based learning that sparks curiosity and builds early language and number skills.</p></div>
+      <div class="card"><h3>Primary (I–V)</h3><p>Strong foundations in reading, writing and maths with hands-on projects and creative exploration.</p></div>
+      <div class="card"><h3>Middle (VI–VIII)</h3><p>Well-equipped labs, computer literacy and subject specialisation to build analytical thinking.</p></div>
+    </div>
+
+    <h2>Recent News</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="news-date">Tue May 06 2025</div>
+        <h3>The Importance of Extra-Curricular Activities in Student Development</h3>
+        <p>Extra-curricular activities play a crucial role in a student's overall development. At LCCS, every student participates in sports and cultural programmes...</p>
+        <a href="#activities" style="color:var(--brand);font-weight:600">Read Article →</a>
+      </div>
+      <div class="card">
+        <div class="news-date">Tue May 06 2025</div>
+        <h3>How Our School's Approach to Personalized Learning Supports Every Student</h3>
+        <p>At LCCS, we understand that each child has a unique learning style and pace. Our personalized approach ensures no child is left behind...</p>
+        <a href="#about" style="color:var(--brand);font-weight:600">Read Article →</a>
+      </div>
+      <div class="card">
+        <div class="news-date">Tue May 06 2025</div>
+        <h3>Tips for Parents: How to Support Your Child's Learning at Home</h3>
+        <p>As a parent, you play a vital role in your child's education, both at school and at home. Here are strategies that make a real difference...</p>
+        <a href="#contact" style="color:var(--brand);font-weight:600">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ••• ABOUT ••• -->
+<section class="page" id="p-about" hidden>
+  <div class="band"><div class="wrap"><h1>About Us</h1></div></div>
+  <div class="wrap body">
+    <h2>Welcome to Lucknow Christian College School</h2>
+    <p>Rooted in a legacy of over 163 years, Lucknow Christian College School is more than just an institution "” it is a symbol of enlightened education. Founded under the Christian educational mission, the school has grown from humble beginnings to become a beacon of knowledge, shaping generations with values of truth, beauty, and a commitment to holistic development.</p>
+
+    <h2>Our Mission</h2>
+    <p>At Lucknow Christian College School, our mission is to provide a transformative education that nurtures intellectual excellence, moral integrity, and compassionate leadership. We are committed to creating an inclusive and inspiring learning environment where every student is empowered to discover their potential, think critically, and contribute meaningfully to society.</p>
+    <p style="margin-top:14px">Guided by the values of faith, truth, service, and excellence, we strive to develop responsible global citizens who uphold ethical principles, embrace diversity, and dedicate themselves to lifelong learning. Through quality education, innovation, and holistic development, we prepare our students to meet the challenges of an ever-changing world with confidence, wisdom, and purpose.</p>
+
+    <div class="grid">
+      <div class="card"><h3>Vision</h3><p>To nurture curious, responsible, and compassionate citizens who lead with integrity in a rapidly changing world.</p></div>
+      <div class="card"><h3>Mission</h3><p>Transformative education that nurtures intellectual excellence, moral integrity, and compassionate leadership.</p></div>
+      <div class="card"><h3>Values</h3><p>Faith · Truth · Service · Excellence · Compassion</p></div>
+    </div>
+
+    <h2>Historical Milestones</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Year</th><th>Milestone</th></tr>
+        <tr><td>1862</td><td>Established by Rev. J. H. Messmore with a vision of providing quality education rooted in faith and excellence</td></tr>
+        <tr><td>1889</td><td>Introduced Degree Programmes in Arts and Science, marking the beginning of higher education</td></tr>
+        <tr><td>1923</td><td>College moved to Chandbagh with 9th and 10th classes; name changed to Isabella Thoburn College</td></tr>
+        <tr><td>1926</td><td>Two classes returned to Lalbagh; school upgraded to High School</td></tr>
+        <tr><td>1932</td><td>Expanded into professional education with Teacher Education and Physical Education programmes</td></tr>
+        <tr><td>1973</td><td>Added the Faculty of Commerce, broadening academic opportunities for students</td></tr>
+        <tr><td>1996–98</td><td>Upgraded to postgraduate education "” M.P.Ed., M.A. (English), M.Sc. (Chemistry), and Statistics</td></tr>
+        <tr><td>Today</td><td>163+ years of excellence "” continuing the legacy of academic excellence and character formation</td></tr>
+      </table>
+    </div>
+
+    <h2>Further Development (1949–2017)</h2>
+    <p>Building upon a proud legacy that began in 1862, Lucknow Christian College School continues to evolve as a centre of academic excellence and holistic education. Over the years, the institution has expanded its academic programmes, strengthened research and professional education, and embraced modern teaching methodologies to meet the changing needs of education.</p>
+    <p style="margin-top:12px">The school is committed to enhancing its infrastructure through smart classrooms, upgraded laboratories, digital learning resources, and student-centric facilities. Continuous improvements in sports, career guidance, skill development, and community engagement reflect the institution's vision of preparing students for global opportunities while nurturing ethical values and responsible citizenship.</p>
+  </div>
+</section>
+
+<!-- ••• CURRICULUM ••• -->
+<section class="page" id="p-curriculum" hidden>
+  <div class="band"><div class="wrap"><h1>Curriculum</h1></div></div>
+  <div class="wrap body">
+    <div class="highlight">
+      <strong>The college year begins in March and terminates in February.</strong> There are two terms:<br>
+      <strong>Term I:</strong> March – September &nbsp;|&nbsp; <strong>Term II:</strong> October – February
+    </div>
+
+    <p>The course of school studies extends from Nursery to Class VIII. An active Students' Council helps in the smooth functioning of school activities.</p>
+
+    <h2>Academic Programme</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Stage</th><th>Classes</th><th>Subjects</th></tr>
+        <tr><td>Pre-Primary</td><td>Nursery–UKG</td><td>Language, Number sense, EVS, Art &amp; Craft, Music, PE</td></tr>
+        <tr><td>Primary</td><td>Class I–V</td><td>English, Hindi, Maths, EVS, Computer Science, Art</td></tr>
+        <tr><td>Middle</td><td>Class VI–VIII</td><td>English, Hindi, Maths, Science, Social Science, Sanskrit, Computer</td></tr>
+      </table>
+    </div>
+
+    <h2>Sports & Physical Education</h2>
+    <p>Basketball, Table Tennis, Athletics, and Gymnastics tournaments are organized to inculcate sportsmanship spirit among students.</p>
+
+    <h2>Laboratories</h2>
+    <p>Well-equipped Physics, Chemistry, and Biology laboratories are used for Science teaching. The school also has a modern computer laboratory and all students have easy access to computers.</p>
+
+    <h2>Assessment Pattern</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Assessment</th><th>Term</th><th>Weightage</th></tr>
+        <tr><td>Half Yearly Examination</td><td>Term I (September)</td><td>50%</td></tr>
+        <tr><td>Final Examination</td><td>Term II (February)</td><td>50%</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px;color:var(--mute)">Minimum passing marks: <strong>40 out of 100</strong> in all subjects. Passing in English is mandatory for promotion.</p>
+  </div>
+</section>
+
+<!-- ••• CO-CURRICULAR ••• -->
+<section class="page" id="p-activities" hidden>
+  <div class="band"><div class="wrap"><h1>Co-Curricular Activities</h1></div></div>
+  <div class="wrap body">
+    <p>At LCCS, we believe that education extends beyond the classroom. Our co-curricular programme ensures the all-round development of every student "” building teamwork, discipline, creativity, and confidence.</p>
+    <div class="grid">
+      <div class="card"><h3>ðŸ€ Basketball</h3><p>Inter-school and intra-school tournaments organized throughout the year to build sportsmanship.</p></div>
+      <div class="card"><h3>ðŸ“ Table Tennis</h3><p>Regular coaching and competitions to develop focus, reflexes, and competitive spirit.</p></div>
+      <div class="card"><h3>ðŸƒ Athletics</h3><p>Track and field events, relay races, and sprints form part of our annual sports programme.</p></div>
+      <div class="card"><h3>ðŸ¤¸ Gymnastics</h3><p>Gymnastics tournaments are organized to promote physical fitness, flexibility, and discipline.</p></div>
+      <div class="card"><h3>ðŸŽ¨ Arts & Craft</h3><p>Creative expression through painting, drawing, and craft activities for all age groups.</p></div>
+      <div class="card"><h3>ðŸŽ­ Cultural Activities</h3><p>Annual Day, drama, music, and dance performances celebrating student talent and creativity.</p></div>
+    </div>
+
+    <h2>Students' Council</h2>
+    <p>An active Students' Council helps in the smooth functioning of school activities. Council members are elected by students and work alongside teachers to organize events, maintain discipline, and represent student interests.</p>
+  </div>
+</section>
+
+<!-- ••• GENERAL RULES ••• -->
+<section class="page" id="p-rules" hidden>
+  <div class="band"><div class="wrap"><h1>General Rules</h1></div></div>
+  <div class="wrap body">
+    <div class="highlight"><strong>ðŸ“˜ School Rules &amp; Policies</strong><br>All students and parents are requested to read and follow these rules carefully.</div>
+
+    <h2>Attendance & Conduct</h2>
+    <ul>
+      <li>Students absent for the first three days of a new session without prior leave or information may have their name struck off the School Scholar Register. Re-admission is subject to vacancy.</li>
+      <li>All students must report to school on time as per the reporting schedule.</li>
+      <li>The school will not be responsible for students after school hours.</li>
+      <li>Minimum <strong>80% attendance</strong> is required to be eligible for term tests or exams.</li>
+      <li>If a student is absent for any test or exam, they will be marked zero for that subject.</li>
+      <li>Students must be punctual. Two late arrivals per month are allowed. On the third instance, the student will be marked absent and sent back home.</li>
+    </ul>
+
+    <h2>Parent / Guardian Responsibilities</h2>
+    <ul>
+      <li>Parents/Guardians are requested to sign all notices sent periodically, assignments given as homework, and exercise books where the teacher has assessed work.</li>
+      <li>All correspondence must clearly mention the student's name, class, and section. Parents/Guardians should include their name and contact number below their signature.</li>
+      <li>Parents must ensure their child has completed homework and is well-prepared before coming to school.</li>
+      <li>Parents/Guardians should check the school diary regularly and sign any reports from teachers.</li>
+      <li>Parents may meet teachers on working Saturdays after school hours for one hour. It is expected that parents meet teachers at least once a month.</li>
+    </ul>
+
+    <h2>Discipline</h2>
+    <ul>
+      <li>Students must not damage school property. Writing on walls or furniture is strictly prohibited. Offenders will be fined. Throwing ink or paint is punishable. Whiteners and staplers are banned.</li>
+      <li>Festival colors, firecrackers, mobile phones, digital gadgets, or any harmful items are strictly prohibited. Possession of such items is punishable.</li>
+      <li>To meet any staff member during school hours, parents must first collect a permission slip from the school office.</li>
+      <li>Once a student has entered the school campus, they will not be sent back home before school hours end under any circumstances.</li>
+    </ul>
+
+    <h2>Private Tuition</h2>
+    <ul>
+      <li>Private tuition is permitted <strong>only</strong> for students scoring below 60% in a particular subject, and only with written permission from the Principal.</li>
+      <li>All tuition must stop at least 7 days before examinations. No new tuitions are allowed after the second term test.</li>
+    </ul>
+
+    <h2>Fees</h2>
+    <ul>
+      <li>Fees must be deposited as per the dates mentioned in the fee book. Cash deposits are accepted at the bank; only cheques are accepted at the school office.</li>
+      <li>A fine of <strong>‚¹150</strong> will be charged every month for each unpaid fee installment beyond the due date.</li>
+      <li>Fee deposit timing at the school office: <strong>9:00 AM to 2:00 PM</strong> on working days.</li>
+      <li>A charge of <strong>‚¹100</strong> will apply for the re-issue of lost fee books, school diaries, or ID cards.</li>
+    </ul>
+
+    <h2>Academics</h2>
+    <ul>
+      <li>Minimum passing marks in all subjects is <strong>40 out of 100</strong>. Passing in English is mandatory for promotion.</li>
+      <li>Promotion is based on the average marks of half-yearly and final exams.</li>
+      <li>No re-test or re-exam will be conducted under any circumstances.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ••• SCHOOL UNIFORM ••• -->
+<section class="page" id="p-uniform" hidden>
+  <div class="band"><div class="wrap"><h1>School Uniform</h1></div></div>
+  <div class="wrap body">
+    <p>A neat and proper uniform reflects the pride and discipline of our school community. All students are required to wear the prescribed uniform every day.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>Day</th><th>Boys</th><th>Girls</th></tr>
+        <tr><td>Monday – Friday</td><td>White shirt, navy blue trousers, black leather shoes, school tie, ID card</td><td>White shirt, navy blue skirt / salwar, black shoes, school tie, ID card</td></tr>
+        <tr><td>Saturday (PT Day)</td><td>House colour T-shirt, white track pants, sports shoes</td><td>House colour T-shirt, white track pants, sports shoes</td></tr>
+        <tr><td>Winter</td><td>Navy blue sweater or school blazer over regular uniform</td><td>Navy blue sweater or school blazer over regular uniform</td></tr>
+      </table>
+    </div>
+    <h2>Guidelines</h2>
+    <ul>
+      <li>ID cards must be worn at all times on school premises.</li>
+      <li>Simple black hair bands/clips only "” no coloured accessories.</li>
+      <li>Jewellery is not permitted, except small studs for girls.</li>
+      <li>Nails must be kept short and clean.</li>
+      <li>Shoes must be polished and clean every day.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ••• PRAYER ••• -->
+<section class="page" id="p-prayer" hidden>
+  <div class="band"><div class="wrap"><h1>Prayer</h1></div></div>
+  <div class="wrap body">
+    <h2>ðŸŽ¶ The Lal Bagh Song</h2>
+    <p><em>By Caroline McAfee</em></p>
+    <div class="highlight" style="font-size:17px;line-height:2">
+      We're gathered here, dear school of ours<br>
+      To show our love and gratitude,<br>
+      We'll ever sing thy praises clear<br>
+      In peace or stress our school dear.<br><br>
+      We may not find life's road way plain,<br>
+      We oft may falter 'neath the strain<br>
+      But e'er we'll hold thy memory dear<br>
+      And keep from stain thy blessed name.
+    </div>
+    <div class="highlight" style="font-size:17px;line-height:2;margin-top:16px">
+      <strong>CHORUS:</strong><br><br>
+      O Lal Bagh, dear Lal Bagh,<br>
+      The years may come, the years may go<br>
+      But ever true to thee we'll be<br>
+      O Lal Bagh, dear Lal Bagh
+    </div>
+  </div>
+</section>
+
+<!-- ••• PRINCIPAL MESSAGE ••• -->
+<section class="page" id="p-principal" hidden>
+  <div class="band"><div class="wrap"><h1>Principal's Message</h1></div></div>
+  <div class="wrap body">
+    <div class="principal-grid" style="display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:stretch">
+
+      <!-- Photo -->
+      <div class="principal-photo" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+        <img src="public/principal.jpg" alt="Mr. Deepak Arcus David – Principal LCCS"
+          style="width:260px;flex:1;object-fit:cover;object-position:top center;border-radius:16px;box-shadow:0 8px 28px rgba(20,45,95,.15);display:block;min-height:0">
+        <div style="margin-top:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--brand)">Mr. Deepak Arcus David</div>
+        <div style="font-size:13px;color:var(--mute);margin-top:4px">Principal, LCCS</div>
+        <div style="font-size:13px;color:var(--mute);margin-top:2px">M.Com. L.T.</div>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <h2 style="margin-top:0">Welcome Message "” Principal's Desk</h2>
+        <p>Welcome to Lucknow Christian College School, a premier educational institution committed to academic excellence, innovation, and holistic development. We believe that every child possesses unique potential, and our mission is to nurture that potential through quality education, strong values, and meaningful experiences.</p>
+        <p style="margin-top:14px">As the Principal, I am privileged to lead a community where learning is inspired by curiosity, discipline, and compassion. Our dedicated teachers strive to create a safe, inclusive, and engaging environment that empowers students to become confident learners, responsible citizens, and future leaders.</p>
+        <p style="margin-top:14px">Beyond academics, we encourage participation in sports, arts, cultural activities, and community service, ensuring the all-round development of every student. Together with our parents, we aim to build character, foster creativity, and prepare our children for an ever-changing world.</p>
+        <div class="blockquote">"Education is not merely about acquiring knowledge "” it is about shaping character, inspiring dreams, and empowering every child to achieve excellence."</div>
+        <p>I warmly invite you to explore our website and discover the opportunities, achievements, and vibrant learning experiences that make Lucknow Christian College School a place where students grow with confidence, integrity, and purpose.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ••• AT A GLANCE ••• -->
+<section class="page" id="p-glance" hidden>
+  <div class="band"><div class="wrap"><h1>At A Glance</h1></div></div>
+  <div class="wrap body">
+    <div class="scroll">
+      <table>
+        <tr><th>Detail</th><th>Information</th></tr>
+        <tr><td>School Name</td><td>Lucknow Christian College School (LCCS)</td></tr>
+        <tr><td>Classes Offered</td><td>Nursery to Class VIII</td></tr>
+        <tr><td>Medium of Instruction</td><td>English</td></tr>
+        <tr><td>Board Affiliation</td><td>CBSE</td></tr>
+        <tr><td>Principal</td><td>Mr. Deepak Arcus David (M.Com. L.T.)</td></tr>
+        <tr><td>Email</td><td>lucknowchristiancollegeschool@gmail.com</td></tr>
+        <tr><td>Phone</td><td>6306265782</td></tr>
+        <tr><td>Address</td><td>Inayatbagh, Golaganj, Opposite Balrampur Hospital, Lucknow, UP – 226018</td></tr>
+        <tr><td>Internet Facility</td><td>Yes</td></tr>
+        <tr><td>Counsellor / Wellness Teacher</td><td>1</td></tr>
+        <tr><td>Teachers : Section Ratio</td><td>1:1</td></tr>
+        <tr><td>Years of Legacy</td><td>163+ Years (Est. 1862)</td></tr>
+      </table>
+    </div>
+
+    <h2>Academic Year</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Term</th><th>Months</th></tr>
+        <tr><td>Term I</td><td>March – September</td></tr>
+        <tr><td>Term II</td><td>October – February</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ••• ADMISSION ••• -->
+<section class="page" id="p-admission" hidden>
+  <div class="band"><div class="wrap"><h1>Admission</h1></div></div>
+  <div class="wrap body">
+
+    <h2>1. Eligibility Criteria</h2>
+    <ul>
+      <li>Minimum age requirement: <strong>3+ years</strong> for Nursery</li>
+      <li>Proof of previous class completion required for LKG to Class VIII</li>
+    </ul>
+
+    <h2>2. Documents Required</h2>
+    <ul>
+      <li>Birth certificate (for age proof)</li>
+      <li>Passport-size photographs of the student and parents</li>
+      <li>Aadhaar card of parents and student</li>
+      <li>Previous school report card (if applicable) or Bonafide certificate</li>
+      <li>Transfer certificate (if transferring from another school)</li>
+      <li>Affidavit (if required)</li>
+      <li>Consent letter (if required)</li>
+    </ul>
+
+    <h2>3. Admission Process</h2>
+    <ol>
+      <li><strong>Registration:</strong> Parents need to fill out the registration form, available at the school office.</li>
+      <li><strong>Entrance Test / Interview:</strong> Entrance exams or interviews will be conducted to assess the child's capabilities.</li>
+      <li><strong>Interaction with Parents:</strong> A meeting may be held to discuss the child's development and parental expectations.</li>
+      <li><strong>Payment of Fees:</strong> Once selected, parents must pay the admission fee to confirm the seat.</li>
+    </ol>
+
+    <h2>Enquiry Form</h2>
+    <form id="f" class="fcard"><div class="fld"><label for="n">Child's Full Name</label><input id="n" placeholder="Enter full name" autocomplete="off" required></div><div class="fld"><label for="cls">Applying for Class</label><select id="cls"><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option></select></div><div class="fld"><label for="pn">Parent / Guardian Name</label><input id="pn" placeholder="Enter name" autocomplete="name" required></div><div class="fld"><label for="ph">Mobile Number</label><input id="ph" type="tel" inputmode="numeric" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" title="Please enter a 10-digit number" required></div><button class="btn full" type="submit">Submit Enquiry</button><p id="ok" class="full" role="status"></p></form>
+  </div>
+</section>
+
+<!-- ••• PROMOTION ••• -->
+<section class="page" id="p-promotion" hidden>
+  <div class="band"><div class="wrap"><h1>Promotion Rules</h1></div></div>
+  <div class="wrap body">
+    <p>Promotion will be strictly based on the following rules. Marks in Half Yearly and Final Examination will be deducted on the following points:</p>
+    <ol>
+      <li>Irregularity of attendance</li>
+      <li>Coming late to school</li>
+      <li>Bringing mobile phones to school</li>
+      <li>Leaving the classroom without proper permission from the teacher</li>
+      <li>Disturbing the class while teaching is going on</li>
+      <li>Improper uniform and keeping an untidy appearance</li>
+      <li>Indulging in fights inside and outside school. Bullying, in any form, will not be tolerated.</li>
+      <li>Using abusive and filthy language</li>
+      <li>Not attending school on National festivals</li>
+      <li>Incomplete class assignments, homework and project work</li>
+    </ol>
+    <div class="highlight" style="margin-top:20px"><strong>Similarly, disciplined and regular students will be rewarded suitably.</strong></div>
+    <h2>Key Promotion Criteria</h2>
+    <ul>
+      <li>Minimum passing marks: <strong>40 out of 100</strong> in all subjects</li>
+      <li>Passing in <strong>English is mandatory</strong> for promotion</li>
+      <li>Promotion is based on the average marks of Half Yearly and Final Examinations</li>
+      <li>Minimum <strong>80% attendance</strong> required to be eligible for term tests or exams</li>
+      <li>No re-test or re-exam will be conducted under any circumstances</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ••• PHOTO GALLERY ••• -->
+<section class="page" id="p-photos" hidden>
+  <div class="band"><div class="wrap"><h1>Photo Gallery</h1></div></div>
+  <div class="wrap body">
+
+    <!-- Filter Tabs -->
+    <div class="gal-tabs">
+      <button class="gal-tab active" onclick="filterGal(this,'all')">All</button>
+      <button class="gal-tab" onclick="filterGal(this,'classroom')">Classroom</button>
+      <button class="gal-tab" onclick="filterGal(this,'events')">Events</button>
+      <button class="gal-tab" onclick="filterGal(this,'independence')">Independence Day</button>
+      <button class="gal-tab" onclick="filterGal(this,'christmas')">Christmas</button>
+      <button class="gal-tab" onclick="filterGal(this,'yoga')">Yoga Day</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gal-grid" id="galGrid">
+
+      <div class="gal-item" data-cat="classroom">
+        <img src="public/01.jpeg" alt="Students showing Earth Day drawings in classroom" loading="lazy">
+        <div class="gal-caption">Earth Day Activity – Classroom</div>
+      </div>
+
+      <div class="gal-item" data-cat="events">
+        <img src="public/02.jpeg" alt="Students in white dresses at Christmas event" loading="lazy">
+        <div class="gal-caption">Christmas Celebration</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/03.jpeg" alt="Christmas stage performance" loading="lazy">
+        <div class="gal-caption">Christmas Stage Performance</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/05.jpeg" alt="Students holding Earth Day posters outdoor" loading="lazy">
+        <div class="gal-caption">Earth Day – Outdoor Activity</div>
+      </div>
+
+      <div class="gal-item" data-cat="classroom">
+        <img src="public/06.jpeg" alt="Student planting a sapling" loading="lazy">
+        <div class="gal-caption">Nature & Environment Activity</div>
+      </div>
+
+      <div class="gal-item" data-cat="events">
+        <img src="public/07.jpeg" alt="School excursion trip" loading="lazy">
+        <div class="gal-caption">School Excursion Trip</div>
+      </div>
+
+      <div class="gal-item" data-cat="yoga">
+        <img src="public/08.jpeg" alt="Student with Yoga Day colouring activity" loading="lazy">
+        <div class="gal-caption">International Yoga Day</div>
+      </div>
+
+      <div class="gal-item" data-cat="classroom">
+        <img src="public/09.jpeg" alt="Students with paper craft art" loading="lazy">
+        <div class="gal-caption">Paper Craft Activity</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/10.jpeg" alt="Independence Day performance" loading="lazy">
+        <div class="gal-caption">Independence Day Performance</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/11.jpeg" alt="Christmas dance performance on stage" loading="lazy">
+        <div class="gal-caption">Christmas Dance Performance</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/12.jpeg" alt="Christmas skit on stage" loading="lazy">
+        <div class="gal-caption">Christmas Skit</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/13.jpeg" alt="Boys dance performance Christmas" loading="lazy">
+        <div class="gal-caption">Boys Dance – Christmas</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/14.jpeg" alt="All students on Christmas stage finale" loading="lazy">
+        <div class="gal-caption">Christmas Finale</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/15.jpeg" alt="Christmas stage backdrop" loading="lazy">
+        <div class="gal-caption">Christmas Stage Setup</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/16.jpeg" alt="Students backstage Christmas preparation" loading="lazy">
+        <div class="gal-caption">Backstage Christmas Prep</div>
+      </div>
+
+      <div class="gal-item" data-cat="christmas">
+        <img src="public/17.jpeg" alt="Christmas venue full view" loading="lazy">
+        <div class="gal-caption">Christmas Event – Full View</div>
+      </div>
+
+      <div class="gal-item" data-cat="yoga">
+        <img src="public/18.jpeg" alt="Yoga Day activity with parent" loading="lazy">
+        <div class="gal-caption">Yoga Day – Parent Participation</div>
+      </div>
+
+      <div class="gal-item" data-cat="events">
+        <img src="public/19.png" alt="Teachers felicitation ceremony" loading="lazy">
+        <div class="gal-caption">Teachers Felicitation</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/20.jpeg" alt="Independence Day flag hoisting" loading="lazy">
+        <div class="gal-caption">Flag Hoisting Ceremony</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/21.jpeg" alt="Independence Day students dance" loading="lazy">
+        <div class="gal-caption">Independence Day Dance</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/22.jpeg" alt="Independence Day students group" loading="lazy">
+        <div class="gal-caption">Independence Day Group</div>
+      </div>
+
+      <div class="gal-item" data-cat="independence">
+        <img src="public/23.jpeg" alt="Independence Day cultural program" loading="lazy">
+        <div class="gal-caption">Independence Day Program</div>
+      </div>
+
+      <div class="gal-item" data-cat="events">
+        <img src="public/24.jpeg" alt="School students and staff group photo" loading="lazy">
+        <div class="gal-caption">School Group Photo</div>
+      </div>
+
+    </div>
+
+    <!-- Lightbox -->
+    <div class="gal-lightbox" id="galLightbox" onclick="closeLightbox()">
+      <button class="gal-lb-close" onclick="closeLightbox()">œ•</button>
+      <button class="gal-lb-prev" onclick="lbNav(-1,event)">&#8249;</button>
+      <img id="galLbImg" src=– alt=–>
+      <div id="galLbCaption" class="gal-lb-caption"></div>
+      <button class="gal-lb-next" onclick="lbNav(1,event)">&#8250;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ••• VIDEO GALLERY ••• -->
+<section class="page" id="p-videos" hidden>
+  <div class="band"><div class="wrap"><h1>Video Gallery</h1></div></div>
+  <div class="wrap body">
+
+    <p style="color:var(--mute);margin-bottom:28px">Watch our school events, functions and activities on our YouTube channel.</p>
+
+    <!-- Video Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:36px">
+
+      <!-- Video 1: Christmas Function -->
+      <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">
+          <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"
+            src="https://www.youtube.com/embed?listType=user_uploads&list=lalbaghisabellathoburnscho9843&index=0"
+            title="School Video 1" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font:600 14px Inter,sans-serif;color:var(--navy)">School Events & Functions</div>
+          <div style="font:400 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Lucknow Christian College School</div>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">
+          <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"
+            src="https://www.youtube.com/embed?listType=user_uploads&list=lalbaghisabellathoburnscho9843&index=1"
+            title="School Video 2" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font:600 14px Inter,sans-serif;color:var(--navy)">Annual Day Celebration</div>
+          <div style="font:400 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Lucknow Christian College School</div>
+        </div>
+      </div>
+
+      <!-- Video 3 -->
+      <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">
+          <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"
+            src="https://www.youtube.com/embed?listType=user_uploads&list=lalbaghisabellathoburnscho9843&index=2"
+            title="School Video 3" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font:600 14px Inter,sans-serif;color:var(--navy)">School Activities</div>
+          <div style="font:400 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Lucknow Christian College School</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- YouTube Channel Button -->
+    <div style="text-align:center;padding:32px;background:var(--soft);border-radius:12px;border:1px solid var(--line)">
+      <div style="font:700 20px 'Merriweather',serif;color:var(--navy);margin-bottom:8px">Watch More on YouTube</div>
+      <p style="color:var(--mute);font-size:14px;margin-bottom:20px">Subscribe to our YouTube channel for more school videos, events and activities.</p>
+      <a href="https://www.youtube.com/@lalbaghisabellathoburnscho9843" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff;font:700 15px Inter,sans-serif;padding:12px 28px;border-radius:6px;text-decoration:none;transition:background .15s">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ff0000"/></svg>
+        Subscribe on YouTube
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ••• CONTACT ••• -->
+<section class="page" id="p-contact" hidden>
+  <div class="band"><div class="wrap"><h1>Contact Us</h1></div></div>
+  <div class="wrap body">
+    <h2>Get In Touch</h2>
+    <p>We'd love to hear from you. Reach out anytime.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:24px">
+
+      <!-- Call Us -->
+      <div style="background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:24px 20px;box-shadow:var(--shadow)">
+        <div style="width:44px;height:44px;background:#EEF2FF;border-radius:10px;display:grid;place-items:center;margin-bottom:14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#14244A"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.58.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.61 22 2 13.39 2 3a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        </div>
+        <div style="font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Call Us</div>
+        <a href="tel:6306265782" style="font:700 16px Inter,sans-serif;color:var(--navy);text-decoration:none;display:block">6306265782</a>
+      </div>
+
+      <!-- Email Us -->
+      <div style="background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:24px 20px;box-shadow:var(--shadow)">
+        <div style="width:44px;height:44px;background:#EEF2FF;border-radius:10px;display:grid;place-items:center;margin-bottom:14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#14244A" stroke-width="2"/><path d="m2 7 10 7 10-7" stroke="#14244A" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div style="font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Email Us</div>
+        <a href="mailto:lucknowchristiancollegeschool@gmail.com" style="font:600 13px Inter,sans-serif;color:var(--navy);text-decoration:none;display:block;word-break:break-all">lucknowchristiancollegeschool@gmail.com</a>
+      </div>
+
+      <!-- Address -->
+      <div style="background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:24px 20px;box-shadow:var(--shadow)">
+        <div style="width:44px;height:44px;background:#EEF2FF;border-radius:10px;display:grid;place-items:center;margin-bottom:14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#14244A"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div style="font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Address</div>
+        <a href="https://maps.app.goo.gl/yoXMLivadxoNjS6L6" target="_blank" rel="noopener" style="font:400 14px/1.6 Inter,sans-serif;color:var(--navy);text-decoration:none;display:block">Inayatbagh, Golaganj, Opposite Balrampur Hospital, Lucknow, UP – 226018</a>
+      </div>
+
+      <!-- Office Hours -->
+      <div style="background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:24px 20px;box-shadow:var(--shadow)">
+        <div style="width:44px;height:44px;background:#EEF2FF;border-radius:10px;display:grid;place-items:center;margin-bottom:14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#14244A" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#14244A" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div style="font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Office Hours</div>
+        <div style="font:700 15px Inter,sans-serif;color:var(--navy)">Monday – Saturday</div>
+        <div style="font:400 14px Inter,sans-serif;color:var(--mute)">9:00 AM – 2:00 PM</div>
+      </div>
+
+    </div>
+
+    <div class="contact-split"><div><h2>Send a Message</h2><form id="cf" class="fcard one">
+      <label for="cn">Your Name</label>
+      <input id="cn" placeholder="Full name" required>
+      <label for="ce">Email Address</label>
+      <input id="ce" type="email" placeholder="yourname@email.com" required>
+      <label for="cp">Phone Number</label>
+      <input id="cp" type="tel" placeholder="10-digit number">
+      <label for="cm">Message</label>
+      <textarea id="cm" rows="4" placeholder="How can we help you?" required style="padding:10px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px;width:100%;resize:vertical"></textarea>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="cok" role="status" style="color:green;font-weight:600;margin-top:4px"></p>
+    </form></div><div><h2>Our Location</h2><div class="map"><iframe title="School location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3559.6!2d80.926000!3d26.855639!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDUxJzIwLjMiTiA4MMKwNTUnMzMuNiJF!5e0!3m2!1sen!2sin!4v1" allowfullscreen></iframe><a href="https://www.google.com/maps?q=26.855639,80.926000" target="_blank" rel="noopener">Open in Google Maps →—</a></div></div></div>
+  </div>
+</section>
+
+<!-- ••• DISCLOSURES ••• -->
+<section class="page" id="p-disclosures" hidden>
+  <div class="band"><div class="wrap"><h1>Mandatory Disclosures</h1></div></div>
+  <div class="wrap body">
+    <h2 style="text-align:center;font-size:32px;color:#14244A;text-transform:uppercase;letter-spacing:1px;margin:40px 0 8px">Mandatory Disclosure</h2>
+    <div style="width:48px;height:3px;background:#14244A;border-radius:4px;margin:0 auto 36px"></div>
+    <div style="background:#1E3563;border-radius:6px;padding:20px 24px;text-align:center;margin-bottom:32px">
+      <div style="color:#fff;font:700 15px/1.6 Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase">CENTRAL BOARD OF SECONDARY EDUCATION</div>
+      <div style="color:rgba(255,255,255,.8);font:600 13px/1.6 Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase">MANDATORY PUBLIC DISCLOSURE</div>
+    </div>
+
+    <h2>A. General Information</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Sl. No.</th><th>Information</th><th>Details</th></tr>
+        <tr><td>1</td><td>Name of the School</td><td>LUCKNOW CHRISTIAN COLLEGE SCHOOL</td></tr>
+        <tr><td>2</td><td>Affiliation No.</td><td>"”</td></tr>
+        <tr><td>3</td><td>School Code</td><td>"”</td></tr>
+        <tr><td>4</td><td>Complete Address with Pincode</td><td>Inayatbagh, Golaganj, Opposite Balrampur Hospital, Lucknow, Uttar Pradesh – 226018</td></tr>
+        <tr><td>5</td><td>Principal Name</td><td>Mr. Deepak Arcus David</td></tr>
+        <tr><td>6</td><td>Principal Qualification</td><td>M.Com. L.T.</td></tr>
+        <tr><td>7</td><td>School Email ID</td><td>lucknowchristiancollegeschool@gmail.com</td></tr>
+        <tr><td>8</td><td>Contact Details</td><td>6306265782</td></tr>
+      </table>
+    </div>
+
+    <h2>B. Documents and Information</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Sl. No.</th><th>Document / Information</th><th>Status</th></tr>
+        <tr><td>1</td><td>Copies of Affiliation/Upgradation Letter and Recent Extension of Affiliation</td><td><a href="https://i.filecdn.in/999lccs/4-Affiliation_Letter_UP_Board_9th__10th-1790666082911.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>2</td><td>Copies of Societies/Trust/Company Registration/Renewal Certificate</td><td><a href="https://i.filecdn.in/999lccs/2-Society_Registration_Certificate-1790667200228.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>3</td><td>Copy of No Objection Certificate (NOC) issued by the State Govt./UT</td><td><a href="https://i.filecdn.in/999lccs/6-Fire_NOC-1790667422674.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>4</td><td>Copies of Recognition Certificate under RTE Act, 2009</td><td><a href="https://i.filecdn.in/999lccs/Fee_Strucutre_Details-1790589981086.xlsx" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>5</td><td>Copy of Valid Building Safety Certificate as per the National Building Code</td><td><a href="https://i.filecdn.in/999lccs/5-Building_Safety_Certificate-1790667809962.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>6</td><td>Copy of Valid Fire Safety Certificate issued by the Competent Authority</td><td><a href="https://i.filecdn.in/999lccs/6-Fire_NOC-1790667884183.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>7</td><td>Copy of the Self Certification submitted by the School for Affiliation</td><td><a href="https://i.filecdn.in/999lccs/7-BSA_Affiliation_upto_Class_8th-1790667934537.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>8</td><td>Copies of Valid Water, Health and Sanitation Certificates</td><td><a href="https://i.filecdn.in/999lccs/PHOTO-2026-09-28-17-34-58-jpg-1790667968128.webp" target="_blank" rel="noopener">View Document</a></td></tr>
+      </table>
+    </div>
+
+    <h2>C. Result and Academics</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Sl. No.</th><th>Document / Information</th><th>Status</th></tr>
+        <tr><td>1</td><td>Fee Structure of the School</td><td><a href="https://i.filecdn.in/999lccs/C1-feesstructure-1790668238256.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>2</td><td>Annual Academic Calendar</td><td><a href="https://i.filecdn.in/999lccs/Fee_Strucutre_Details-1790589981086.xlsx" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>3</td><td>List of School Management Committee (SMC)</td><td><a href="https://i.filecdn.in/999lccs/C3-ManagementCommittee-1790668062716.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>4</td><td>List of Parents Teachers Association (PTA) Members</td><td><a href="https://i.filecdn.in/999lccs/C4-ParentTeacherMeetingCommittee-1790668126292.pdf" target="_blank" rel="noopener">View Document</a></td></tr>
+        <tr><td>5</td><td>Last Three-Year Result of the Board Examination</td><td>As per applicability</td></tr>
+      </table>
+    </div>
+
+    <h2>D. School Infrastructure</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Sl. No.</th><th>Information</th><th>Details</th></tr>
+        <tr><td>1</td><td>Total Campus Area (Sq. Mtr)</td><td>"”</td></tr>
+        <tr><td>2</td><td>No. and Size of Classrooms</td><td>"”</td></tr>
+        <tr><td>3</td><td>No. and Size of Laboratories including Computer Labs</td><td>"”</td></tr>
+        <tr><td>4</td><td>Internet Facility</td><td>Yes</td></tr>
+        <tr><td>5</td><td>No. of Girls Toilets</td><td>"”</td></tr>
+        <tr><td>6</td><td>No. of Boys Toilets</td><td>"”</td></tr>
+        <tr><td>7</td><td>No. of CWSN Toilets</td><td>"”</td></tr>
+        <tr><td>8</td><td>YouTube Inspection Video</td><td>Watch Inspection Video</td></tr>
+      </table>
+    </div>
+
+    <h2>Staff (Teaching)</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Sl. No.</th><th>Information</th><th>Details</th></tr>
+        <tr><td>1</td><td>Principal</td><td>Mr. Deepak Arcus David</td></tr>
+        <tr><td>2</td><td>Total No. of Teachers</td><td>View Teacher Details</td></tr>
+        <tr><td>3</td><td>Teachers : Section Ratio</td><td>1:1</td></tr>
+        <tr><td>4</td><td>Details of Special Educator</td><td>0</td></tr>
+        <tr><td>5</td><td>Details of Counsellor and Wellness Teacher</td><td>1</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+
+      <!-- Col 1: Logo + Description -->
+      <div>
+        <div class="footer-logo-box">
+          <div class="footer-logo-img">
+            <img src="public/logo.jpg" alt="LCCS Logo" width="68" height="68" style="border-radius:50%;object-fit:contain">
+          </div>
+        </div>
+        <p class="footer-desc">The Lucknow Christian College School was founded in Lucknow on April 18th 1870 in a rented room in Nazirabad Bazar by Miss Isabella Thoburn, an American missionary of the Methodist church in the US.</p>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#activities">Co–Curriculum</a>
+        <a href="#rules">General Rules</a>
+        <a href="#uniform">School Uniform</a>
+        <a href="#prayer">Prayer</a>
+        <a href="#admission">Admission</a>
+        <a href="#promotion">Terms &amp; Conditions</a>
+        <a href="#disclosures">Privacy Policy</a>
+      </div>
+
+      <!-- Col 3: Contact -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#14244A" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.58.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.61 22 2 13.39 2 3a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <span>6306265782</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#14244A"/></svg>
+          <a href="https://maps.app.goo.gl/yoXMLivadxoNjS6L6" target="_blank" rel="noopener" style="color:var(--foot-lt);text-decoration:none;line-height:1.6">Golaganj, Near Inayat Bagh, Jagat Narayan Road, Lucknow – 226018, Uttar Pradesh.</a>
+        </div>
+      </div>
+
+      <!-- Col 4: Follow Us -->
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-row">
+          <a href="#" class="soc-btn fb" aria-label="Facebook" style="width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;background:#1877f2;display:grid;place-items:center;text-decoration:none;padding:0">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="soc-btn li" aria-label="LinkedIn" style="width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;background:#0a66c2;display:grid;place-items:center;text-decoration:none;padding:0">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="#fff"/></svg>
+          </a>
+          <a href="#" class="soc-btn ig" aria-label="Instagram" style="width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:grid;place-items:center;text-decoration:none;padding:0">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="#fff" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="#fff" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="soc-btn yt" aria-label="YouTube" style="width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;background:#ff0000;display:grid;place-items:center;text-decoration:none;padding:0">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ff0000"/></svg>
+          </a>
+        </div>
+        <a href="#contact" class="contact-now-btn">Contact Now</a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© Copyrights 2026 LUCKNOW CHRISTIAN COLLEGE SCHOOL All rights reserved</span>
+  <span>Design &amp; Developed By Veducore</span>
+</div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function route(){
+  const id='p-'+(location.hash.slice(1)||'home');
+  const t=pages.find(p=>p.id===id)||pages[0];
+  pages.forEach(p=>p.hidden=p!==t);
+  document.querySelectorAll('details').forEach(d=>d.open=false);
+  scrollTo(0,0);
+  document.querySelector('#hdr-nav').classList.remove('open');
+  document.getElementById('mb').setAttribute('aria-expanded','false');
+  document.querySelectorAll('#hdr-nav>a').forEach(x=>x.classList.toggle('cur',x.hash.slice(1)===t.id.slice(2)));
+}
+document.getElementById('mb').onclick=e=>e.currentTarget.setAttribute('aria-expanded',document.querySelector('#hdr-nav').classList.toggle('open'));
+addEventListener('hashchange',route);route();
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
+
+const s=[...document.querySelectorAll('.slide')],dots=document.querySelector('.dots');let n=0;
+function show(i){
+  s[n].classList.remove('on');
+  n=i;
+  s[n].classList.add('on');
+  [...dots.children].forEach((x,k)=>x.classList.toggle('on',k===i));
+}
+s.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>show(i);dots.appendChild(b)});
+[...dots.children][0].classList.add('on');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>show((n+1)%s.length),5000);
+
+// ”€”€ Gallery Filter + Lightbox ”€”€
+function filterGal(btn,cat){
+  document.querySelectorAll('.gal-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gal-item').forEach(item=>{
+    item.classList.toggle('hidden', cat!=='all' && item.dataset.cat!==cat);
+  });
+}
+let lbItems=[],lbIdx=0;
+document.querySelectorAll('.gal-item').forEach((item,i)=>{
+  item.addEventListener('click',()=>openLightbox(i));
+});
+function openLightbox(i){
+  lbItems=[...document.querySelectorAll('.gal-item:not(.hidden)')];
+  lbIdx=lbItems.indexOf(document.querySelectorAll('.gal-item')[i]);
+  if(lbIdx<0)lbIdx=0;
+  showLb();
+  document.getElementById('galLightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function showLb(){
+  const item=lbItems[lbIdx];
+  document.getElementById('galLbImg').src=item.querySelector('img').src;
+  document.getElementById('galLbCaption').textContent=item.querySelector('.gal-caption').textContent;
+}
+function closeLightbox(){
+  document.getElementById('galLightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(dir,e){e.stopPropagation();lbIdx=(lbIdx+dir+lbItems.length)%lbItems.length;showLb();}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('galLightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')lbNav(-1,e);
+  if(e.key==='ArrowRight')lbNav(1,e);
+});
+
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('ok').textContent='œ… Thank you! We will get in touch with you shortly.';
+  e.target.reset();
+});
+document.getElementById('cf').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('cok').textContent='œ… Your message has been received. We will respond within 1 working day.';
+  e.target.reset();
+});
+// bahar click ya Esc par dropdown aur menu band
+const closeMenus=()=>document.querySelectorAll('header details').forEach(d=>d.open=false);
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();document.getElementById('hdr-nav').classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false')}});
+</script>
+</body>
+</html>
+
+
+
