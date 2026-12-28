@@ -1521,6 +1521,66 @@ const closeMenus=()=>document.querySelectorAll('header details').forEach(d=>d.op
 document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();document.getElementById('hdr-nav').classList.remove('open');document.getElementById('mb').setAttribute('aria-expanded','false')}});
 </script>
+
+<!-- ••• ADMISSION POPUP ••• -->
+<div id="admissionPopup" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+">
+  <div style="
+    position:relative;
+    max-width:720px;
+    width:100%;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  ">
+    <!-- Close Button -->
+    <button onclick="closePopup()" style="
+      position:absolute;
+      top:10px;
+      right:10px;
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      border:2px solid #fff;
+      background:rgba(0,0,0,0.6);
+      color:#fff;
+      font-size:20px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:10;
+      line-height:1;
+    ">×</button>
+    <!-- Poster Image -->
+    <img src="assets/admission-poster.png" alt="Admissions Open 2027-28"
+      style="width:100%;display:block;border-radius:12px;">
+  </div>
+</div>
+
+<script>
+// Show popup on load
+window.addEventListener('load', function() {
+  var popup = document.getElementById('admissionPopup');
+  popup.style.display = 'flex';
+});
+function closePopup() {
+  document.getElementById('admissionPopup').style.display = 'none';
+}
+// Close on backdrop click
+document.getElementById('admissionPopup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+</script>
+
 </body>
 </html>
 
