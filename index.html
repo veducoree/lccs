@@ -18,23 +18,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
-  background-image:url('assets/logo.jpg');
-  background-repeat:no-repeat;
-  background-size:600px 600px;
-  background-position:center center;
-  background-attachment:fixed;
-  position:relative;
+  background:#fff;color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
 }
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  background:rgba(255,255,255,0.91);
-  pointer-events:none;
-  z-index:0;
-}
-body>*{position:relative;z-index:1;}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2;text-wrap:balance}h2{margin-top:40px}
 .wrap{max-width:1140px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 
